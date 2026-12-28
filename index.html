@@ -49,7 +49,7 @@
     .btn--main{background:var(--main-fg);color:var(--main-bg)}
     .btn--secondary{background:var(--sec-fg);color:var(--sec-bg);box-shadow:0 4px 16px rgba(23,15,76,.15)}
 
-    .header{position:fixed;top:0;left:0;right:0;z-index:500;height:var(--header-h);background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(23,15,76,.06);transition:top .4s cubic-bezier(.4,0,.2,1),box-shadow .3s,background .3s}
+    .header{position:fixed;top:0;left:0;right:0;z-index:560;height:var(--header-h);background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(23,15,76,.06);transition:top .4s cubic-bezier(.4,0,.2,1),box-shadow .3s,background .3s}
     .header.scrolled{box-shadow:0 2px 20px rgba(23,15,76,.08);background:rgba(255,255,255,.97)}
     .header__inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:100%}
     .header__logo{font-family:var(--font-h);font-weight:700;font-size:1.75rem;color:var(--fg);line-height:1}
@@ -67,8 +67,8 @@
     .hamburger.open span:nth-child(1){top:21px;transform:rotate(45deg)}
     .hamburger.open span:nth-child(2){opacity:0}
     .hamburger.open span:nth-child(3){top:21px;transform:rotate(-45deg)}
-    .mobile-drawer{position:fixed;top:0;right:0;bottom:0;width:300px;max-width:85vw;background:var(--bg);z-index:550;transform:translateX(100%);transition:transform .35s cubic-bezier(.4,0,.2,1),padding-top .4s cubic-bezier(.4,0,.2,1);box-shadow:-8px 0 40px rgba(23,15,76,.15);padding:calc(var(--header-h) + 20px) 28px 28px;display:flex;flex-direction:column;gap:4px}
-    .mobile-drawer.open{transform:translateX(0)}
+    .mobile-drawer{position:fixed;top:0;right:0;bottom:0;width:300px;max-width:85vw;background:var(--bg);z-index:550;transform:translateX(100%);transition:transform .35s cubic-bezier(.4,0,.2,1),padding-top .4s cubic-bezier(.4,0,.2,1);padding:calc(var(--header-h) + 20px) 28px 28px;display:flex;flex-direction:column;gap:4px}
+    .mobile-drawer.open{transform:translateX(0);box-shadow:-8px 0 40px rgba(23,15,76,.15)}
     .mobile-drawer a{padding:14px 16px;font-size:1.05rem;font-weight:600;color:var(--fg);border-radius:var(--r);transition:background .15s}
     .mobile-drawer a:hover{background:rgba(23,15,76,.05)}
     .mobile-drawer a.active{color:rgba(86,90,221,1);background:rgba(86,90,221,.06)}
@@ -240,9 +240,102 @@
     .cta-banner .btn{background:#fff;color:var(--fg);font-weight:700}
     .cta-banner .btn:hover{background:rgba(255,255,255,.92)}
     @media(max-width:600px){.cta-banner{padding:36px 24px}}
+
+    /* ===== PHONE MOCKUPS =====
+       Change a phone's size with --w; everything inside scales with it.
+       To use a real screenshot, replace everything inside .phone__screen with
+       <img src="your-phone-screenshot.png" alt=""> (a normal portrait phone screenshot fits). */
+    .phone{--w:290px;width:var(--w);font-size:calc(var(--w)/30);line-height:1.35;flex-shrink:0;padding:.85em;border-radius:4.7em;background:linear-gradient(145deg,#3b3a5c,#0e0a2b 35%,#0e0a2b 70%,#35345a);box-shadow:0 0 0 1px rgba(23,15,76,.35),0 2.4em 5em -1.2em rgba(23,15,76,.45);text-align:left;position:relative}
+    .phone__screen{position:relative;aspect-ratio:9/19.3;border-radius:3.9em;overflow:hidden;background:linear-gradient(160deg,#f8faff,#e9f1fe);color:#0f172a;display:flex;flex-direction:column}
+    .phone__screen::before{content:'';position:absolute;top:1em;left:50%;width:8em;height:2.3em;margin-left:-4em;border-radius:2em;background:#0e0a2b;z-index:2}
+    .phone__screen>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;z-index:1}
+    .phone .ic{width:1.6em;height:1.6em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+    .phone b{font-weight:700}
+    .st{display:flex;justify-content:space-between;align-items:center;padding:1.3em 2.4em .7em;flex-shrink:0}
+    .st>span:first-child{font-size:1.25em;font-weight:700}
+    .st__r{display:flex;gap:.5em;align-items:center}
+    .sig{width:1.5em;height:1em;background:currentColor;clip-path:polygon(0 100%,100% 0,100% 100%)}
+    .bat{width:2em;height:1em;border-radius:.3em;background:currentColor}
+    .ab{display:flex;justify-content:space-between;align-items:center;padding:.7em 1.6em;background:rgba(255,255,255,.75);border-bottom:1px solid rgba(15,23,42,.06);flex-shrink:0}
+    .ab__logo{display:flex;align-items:center;gap:.6em;color:#565add}.ab__logo b{font-family:var(--font-h);font-size:1.45em;color:var(--fg)}
+    .pad{padding:1.3em 1.4em;display:flex;flex-direction:column;gap:.85em}
+    .ttl{font-family:var(--font-h);font-weight:700;font-size:1.9em;line-height:1.2}
+    .mut{font-size:1.05em;color:#64748b;display:block}.ttl+.mut{margin-top:-.6em}
+    .sub{font-family:var(--font-h);font-weight:700;font-size:1.4em}.sub--in{font-size:1.25em}
+    .row{display:flex;justify-content:space-between;align-items:center}.row>b,.row>span{font-size:1.15em}
+    .row.sm>b,.row.sm>span{font-size:1.02em}.row.sm>span{color:#475569;display:inline-flex;align-items:center;gap:.3em}.row.sm .ic{width:1.2em;height:1.2em}
+    .ok{color:#059669}.no,.bad{color:#dc2626}
+    .act{display:flex;align-items:center;gap:1em;color:#fff;border-radius:1.1em;padding:1.1em 1.2em;box-shadow:0 .5em 1.2em -.4em rgba(15,23,42,.35)}
+    .act>.ic{width:2.4em;height:2.4em}.act>.act__go{width:1.4em;height:1.4em;opacity:.85}
+    .act div{flex:1}.act b{display:block;font-size:1.35em}.act span{font-size:1em;opacity:.95}
+    .act--blue,.chip--blue,.cta--blue{background:linear-gradient(135deg,#3b82f6,#1d4ed8)}
+    .act--purple,.chip--purple,.cta--purple{background:linear-gradient(135deg,#a855f7,#7e22ce)}
+    .act--green,.chip--green,.cta--green{background:linear-gradient(135deg,#059669,#047857)}
+    .chip--orange{background:linear-gradient(135deg,#f59e0b,#d97706)}
+    .chip{width:2.8em;height:2.8em;border-radius:.8em;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0}
+    .g2{display:grid;grid-template-columns:1fr 1fr;gap:.85em}
+    .stat,.cat,.box,.ms,.mode{background:#fff;border-radius:1em;padding:1em 1.1em;box-shadow:0 .3em 1em -.3em rgba(15,23,42,.14)}
+    .stat{position:relative}.stat .chip{position:absolute;right:.9em;top:.9em}
+    .stat>span:not(.chip){display:block}.stat__l{font-size:1em;font-weight:600;color:#475569}.stat__v{display:block;font-size:2em;line-height:1.3}.stat__d{font-size:.95em;color:#64748b}
+    .cat{display:flex;flex-direction:column;gap:.4em}.cat>.row:first-child b{font-size:1.25em}
+    .dot{width:1.6em;height:1.6em;border-radius:.5em;background:#3b82f6}
+    .track{height:.6em;border-radius:1em;background:#e8edf5;overflow:hidden;flex-shrink:0}.track i{display:block;height:100%;border-radius:1em;background:#0f172a}
+    .box{display:flex;flex-direction:column;gap:.7em}
+    .sel>span{font-size:1em;font-weight:600;color:#475569}.sel .row{border:1px solid #e2e8f0;border-radius:.6em;padding:.55em .8em;margin-top:.3em}.sel .row>span{font-size:1.1em}.sel .ic{width:1.3em;height:1.3em;color:#94a3b8}
+    .mode{border-top:.4em solid #2563eb;display:flex;flex-direction:column;gap:.7em}.mode--purple{border-color:#9333ea}.mode--green{border-color:#059669}
+    .mode__h{display:flex;gap:.9em;align-items:center}.mode__h b{font-size:1.3em}.mode__p{font-size:1.02em;color:#475569}
+    .cta{color:#fff;text-align:center;font-weight:700;border-radius:.7em;padding:.75em}
+    .phone .cta{font-size:1.1em}
+    .tags{display:flex;gap:.5em;flex-wrap:wrap;margin-top:.2em}.tag{font-size:1em;font-weight:600;padding:.2em .8em;border-radius:2em;border:1px solid #e2e8f0;background:#fff}
+    .tag--advanced{background:#fee2e2;color:#991b1b;border-color:#fee2e2}.tag--intermediate{background:#fef3c7;color:#854d0e;border-color:#fef3c7}.tag--basic{background:#d1fae5;color:#065f46;border-color:#d1fae5}
+    .q{font-size:1.25em;font-weight:700;line-height:1.4}
+    .opt{display:flex;align-items:center;gap:.9em;width:100%;text-align:left;background:#fff;border:1.5px solid #e2e8f0;border-radius:.9em;padding:.8em .9em;color:inherit;font-size:1em;line-height:1.35}
+    .opt>span{flex:1;font-size:1.12em;font-weight:600}
+    .opt>i{width:1.9em;height:1.9em;border-radius:50%;border:1px solid #cbd5e1;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;flex-shrink:0}
+    .opt--ok{background:#ecfdf5;border-color:#10b981}.opt--ok>i{background:#059669;border-color:#059669;color:#fff}
+    .opt--no{background:#fef2f2;border-color:#ef4444}.opt--no>i{background:#dc2626;border-color:#dc2626;color:#fff}
+    .opt--sel{background:#eff6ff;border-color:#2563eb}.opt--sel>i{background:#2563eb;border-color:#2563eb;color:#fff}
+    button.opt{cursor:pointer;min-height:4em;transition:border-color .15s,background .15s}button.opt+button.opt{margin-top:.75em}
+    button.opt:not(:disabled):hover{border-color:#565add;background:#f5f6ff}button.opt:disabled{cursor:default}
+    button.opt:focus-visible,.feature-card button:focus-visible{outline:3px solid #565add;outline-offset:2px}
+    .hint{font-size:1.1em;text-align:center;color:#565add;font-weight:700;padding:.4em}
+    .exp{background:linear-gradient(135deg,#eaf2ff,#f0edff);border-radius:.9em;padding:1em 1.1em;display:flex;flex-direction:column;gap:.5em}
+    .exp>b{display:flex;align-items:center;gap:.4em;color:#1e40af;font-size:1.15em}.exp>span{font-size:1.07em;color:#334155;line-height:1.5}
+    .retry{font-size:1.1em;font-weight:700;color:#4347c4;background:none;border:none;cursor:pointer;padding:.7em;display:block;margin:.2em auto 0;text-decoration:underline}
+    .ms{display:flex;gap:.8em;align-items:center;padding:.9em}.ms b{font-size:1.5em;line-height:1.2}.ms .mut{font-size:1em}
+    .seg{display:flex;background:rgba(255,255,255,.7);border-radius:.8em;padding:.3em}.seg>*{flex:1;text-align:center;padding:.4em 0;font-size:1.05em;color:#64748b}.seg b{background:#fff;color:#0f172a;border-radius:.6em;box-shadow:0 1px 4px rgba(15,23,42,.12)}
+    .chart{display:flex;align-items:flex-end;gap:.6em;padding-top:.3em}.col{flex:1;display:flex;flex-direction:column;align-items:center;gap:.25em;min-width:0}.col i{width:100%;border-radius:.4em .4em 0 0;background:#3b82f6}.col i.weak{background:#f59e0b}.col em{font-style:normal;font-size:1em;font-weight:700}.col span{font-size:.88em;color:#64748b}
+    .ng{display:grid;grid-template-columns:repeat(5,1fr);gap:.5em}.ng i{font-style:normal;font-weight:700;text-align:center;padding:.5em 0;border-radius:.5em;background:#f1f5f9}.ng .done{background:#d1fae5;color:#047857}.ng .cur{background:#2563eb;color:#fff}
+
+    .stage{position:relative;margin-top:36px;padding:20px 0 56px;display:flex;justify-content:center;align-items:center;overflow:hidden}
+    .stage::before{content:'';position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(1100px,96%);height:62%;border-radius:32px;background:linear-gradient(135deg,rgba(86,90,221,1),rgba(68,71,124,1))}
+    .stage__p{position:relative;z-index:1;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+    .stage__p .phone{--w:256px}.stage__p--c{z-index:2}.stage__p--c .phone{--w:300px}
+    .stage__p--l{transform:translate(-6px,34px) rotate(-5deg)}.stage__p--r{transform:translate(6px,34px) rotate(5deg)}
+    .stage-note{text-align:center;font-size:.85rem;color:rgba(23,15,76,.62);padding:12px 24px 0}
+    @media(min-width:900px){.stage{gap:28px}}
+    @media(max-width:899px){.stage__p .phone{--w:min(220px,56vw)}.stage__p--c .phone{--w:min(264px,68vw)}.stage__p--l{margin-right:-110px}.stage__p--r{margin-left:-110px}.stage__p--l{transform:translate(-14px,30px) rotate(-7deg)}.stage__p--r{transform:translate(14px,30px) rotate(7deg)}}
+
+    .phone-panel{display:flex;justify-content:center;padding:48px 20px 0;border-radius:32px;background:linear-gradient(135deg,rgba(207,211,249,.75),rgba(240,241,255,1));overflow:hidden}
+    .phone-panel .phone{--w:300px;margin-bottom:-90px}
+    .explore{display:grid;grid-template-columns:1fr auto;gap:72px;align-items:center;max-width:960px;margin:48px auto 0;text-align:left}
+    .explore .phone{--w:330px}
+    .explore .feature-row{grid-template-columns:1fr;margin:0;gap:16px}
+    .explore .feature-card{position:relative;display:grid;grid-template-columns:auto 1fr;column-gap:20px;border:2px solid transparent}
+    .explore .feature-card .num{grid-row:1/3;margin:0;line-height:1.1}
+    .explore .feature-card button{background:none;border:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+    .explore .feature-card button::after{content:'';position:absolute;inset:0;border-radius:12px}
+    .explore .feature-card.on{border-color:rgba(86,90,221,1);box-shadow:0 8px 24px rgba(68,71,124,.14)}
+    .explore .feature-card.on .num{color:rgba(86,90,221,1)}
+    .explore .pane[hidden]{display:none}
+    @media(max-width:860px){.explore{grid-template-columns:1fr;gap:36px;justify-items:center}.explore .phone{--w:min(330px,88vw)}.explore .feature-card{padding:20px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal,.reveal-left,.reveal-right{opacity:1;transform:none}*,*::before,*::after{transition:none!important;animation:none!important}.reveal-left,.reveal-right{opacity:1;transform:none}}
   </style>
 </head>
 <body>
+
+<!-- PHONE SCREEN ICONS -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-brain" viewBox="0 0 24 24"><path d="M12 5a3 3 0 0 0-6 .1A4 4 0 0 0 3.500 11 4 4 0 0 0 5 17.500 3.500 3.500 0 0 0 12 18zM12 5a3 3 0 0 1 6 .1A4 4 0 0 1 20.500 11 4 4 0 0 1 19 17.500 3.500 3.500 0 0 1 12 18zM8 10.500a3 3 0 0 0 4-2M16 10.500a3 3 0 0 1-4-2"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-trend" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8M15 7h6v6"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol><symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 3 4 14h7l-1 7 9-11h-7z"/></symbol><symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="m8.500 12.500-1.500 8.500 5-3 5 3-1.500-8.500"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M8.500 14.500A6 6 0 1 1 15.500 14.500c-.6.600-.9 1.200-1 2h-5c-.1-.8-.4-1.400-1-2z"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol></svg>
 
 <!-- MODAL -->
 <div class="modal-overlay" id="mlModal">
@@ -307,10 +400,19 @@
       <span><span class="check">&#10003;</span> No credit card required</span>
     </div>
   </div>
-  <div class="container">
-    <div class="hero__image reveal" style="transition-delay:.5s">
-      <img src="img-dashboard.png" alt="Clinical Research Question Bank Dashboard">
+  <div class="reveal" style="transition-delay:.4s">
+    <div class="stage">
+      <div class="stage__p stage__p--l"><div class="phone " role="img" aria-label="CR Qbank Study Mode on a phone">
+          <div class="phone__screen" aria-hidden="true"><div class="st"><span>9:41</span><span class="st__r"><i class="sig"></i><i class="bat"></i></span></div><div class="ab"><span class="ab__logo"><svg class="ic "><use href="#i-check"/></svg><b>CR Qbank</b></span><svg class="ic "><use href="#i-menu"/></svg></div><div class="pad"><div class="ttl">Study Mode</div><div class="mut">Choose your mode and customize your session</div><div class="box"><div class="sub sub--in">Session Settings</div><div class="sel"><span>Category</span><div class="row"><span>Protocol Development</span><svg class="ic "><use href="#i-down"/></svg></div></div><div class="g2 g2--t"><div class="sel"><span>Difficulty</span><div class="row"><span>Intermediate</span><svg class="ic "><use href="#i-down"/></svg></div></div><div class="sel"><span>Questions</span><div class="row"><span>50</span><svg class="ic "><use href="#i-down"/></svg></div></div></div></div><div class="mode mode--blue"><div class="mode__h"><span class="chip chip--blue"><svg class="ic "><use href="#i-brain"/></svg></span><div><b>Tutor Mode</b><span class="mut">Untimed with instant feedback</span></div></div><div class="mode__p">No time pressure &bull; Detailed explanations</div><div class="cta cta--blue">Start Tutor Mode</div></div><div class="mode mode--purple"><div class="mode__h"><span class="chip chip--purple"><svg class="ic "><use href="#i-clock"/></svg></span><div><b>Timed Exam</b><span class="mut">Timed without feedback until end</span></div></div><div class="mode__p">Timed session &bull; Review at end</div><div class="cta cta--purple">Start Timed Exam</div></div><div class="mode mode--green"><div class="mode__h"><span class="chip chip--green"><svg class="ic "><use href="#i-zap"/></svg></span><div><b>Timed Tutor</b><span class="mut">Timer pauses on review</span></div></div><div class="mode__p">Instant feedback</div><div class="cta cta--green">Start Timed Tutor</div></div></div></div>
+        </div></div>
+      <div class="stage__p stage__p--c"><div class="phone " role="img" aria-label="CR Qbank dashboard on a phone">
+          <div class="phone__screen" aria-hidden="true"><div class="st"><span>9:41</span><span class="st__r"><i class="sig"></i><i class="bat"></i></span></div><div class="ab"><span class="ab__logo"><svg class="ic "><use href="#i-check"/></svg><b>CR Qbank</b></span><svg class="ic "><use href="#i-menu"/></svg></div><div class="pad"><div class="ttl">Welcome back</div><div class="mut">Continue your path to certification success</div><div class="act act--blue"><svg class="ic "><use href="#i-brain"/></svg><div><b>Study Mode</b><span>Practice with instant feedback</span></div><svg class="ic act__go"><use href="#i-arrow"/></svg></div><div class="act act--purple"><svg class="ic "><use href="#i-clock"/></svg><div><b>Practice Tests</b><span>Full ACRP &amp; SOCRA exam simulations</span></div><svg class="ic act__go"><use href="#i-arrow"/></svg></div><div class="act act--green"><svg class="ic "><use href="#i-trend"/></svg><div><b>Your Progress</b><span>Track performance &amp; weak areas</span></div><svg class="ic act__go"><use href="#i-arrow"/></svg></div><div class="g2"><div class="stat"><span class="chip chip--blue"><svg class="ic "><use href="#i-brain"/></svg></span><span class="stat__l">Questions</span><b class="stat__v">412</b><span class="stat__d">of 1381 total</span></div><div class="stat"><span class="chip chip--green"><svg class="ic "><use href="#i-target"/></svg></span><span class="stat__l">Accuracy</span><b class="stat__v">78%</b><span class="stat__d">All-time average</span></div><div class="stat"><span class="chip chip--purple"><svg class="ic "><use href="#i-zap"/></svg></span><span class="stat__l">Sessions</span><b class="stat__v">24</b><span class="stat__d">Total completed</span></div><div class="stat"><span class="chip chip--orange"><svg class="ic "><use href="#i-award"/></svg></span><span class="stat__l">Avg score</span><b class="stat__v">74%</b><span class="stat__d">Practice tests</span></div></div><div class="sub">Study by Category</div><div class="cat"><div class="row"><b>Good Clinical Practice</b><span class="dot dot--blue"></span></div><span class="mut">Core GCP principles and guidelines</span><div class="row sm"><span>Progress</span><b>98/126</b></div><div class="track"><i style="width:78%"></i></div><div class="row sm"><span>Accuracy</span><b class="ok">84%</b></div></div></div></div>
+        </div></div>
+      <div class="stage__p stage__p--r"><div class="phone " role="img" aria-label="CR Qbank question with answer explanation on a phone">
+          <div class="phone__screen" aria-hidden="true"><div class="st"><span>9:41</span><span class="st__r"><i class="sig"></i><i class="bat"></i></span></div><div class="ab"><span class="ab__logo"><svg class="ic "><use href="#i-check"/></svg><b>CR Qbank</b></span><svg class="ic "><use href="#i-menu"/></svg></div><div class="pad"><div class="row sm"><span>Question 1 of 10</span><span>10% Complete</span></div><div class="track"><i style="width:10%"></i></div><div class="tags"><span class="tag tag--advanced">advanced</span><span class="tag">Regulatory Submissions</span></div><div class="q">A fatal SAE occurs at a US site in a global Phase III trial with EU and US sites. Which statement about reporting timelines is correct?</div><div class="opt opt--no"><i>A</i><span>All sites globally must follow the 7-day FDA timeline</span><svg class="ic no"><use href="#i-x"/></svg></div><div class="opt opt--ok"><i>B</i><span>The sponsor must comply with each jurisdiction&rsquo;s requirements</span><svg class="ic ok"><use href="#i-check"/></svg></div><div class="opt "><i>C</i><span>Use the longest timeline (15 days) to simplify compliance</span></div><div class="opt "><i>D</i><span>Use a single global timeline approved by all authorities</span></div><div class="exp"><b><svg class="ic "><use href="#i-bulb"/></svg>Explanation</b><span>Sponsors must meet each jurisdiction&rsquo;s own rules. Fatal unexpected SAEs go to FDA within 7 calendar days; EU reporting follows the CTR.</span><span class="ref"><b>Reference:</b> 21 CFR 312.32, EU CTR 536/2014</span></div></div></div>
+        </div></div>
     </div>
+    <div class="stage-note">App screens shown with sample data.</div>
   </div>
 </section>
 
@@ -395,9 +497,9 @@
         <h2>Exam-Focused. Results-Driven.</h2>
         <p>Built specifically for the ACRP-CP and SOCRA exams. Every question maps to actual exam domains &mdash; so you study what matters.</p>
       </div>
-      <div class="split__image reveal-left">
-        <img src="img-analytics.png" alt="Performance Analytics dashboard">
-      </div>
+      <div class="reveal-left"><div class="phone-panel"><div class="phone " role="img" aria-label="CR Qbank performance analytics on a phone, showing accuracy by exam category">
+          <div class="phone__screen" aria-hidden="true"><div class="st"><span>9:41</span><span class="st__r"><i class="sig"></i><i class="bat"></i></span></div><div class="ab"><span class="ab__logo"><svg class="ic "><use href="#i-check"/></svg><b>CR Qbank</b></span><svg class="ic "><use href="#i-menu"/></svg></div><div class="pad"><div class="ttl">Your Performance</div><div class="mut">Track progress and identify areas for improvement</div><div class="g2"><div class="ms"><span class="chip chip--blue"><svg class="ic "><use href="#i-brain"/></svg></span><div><span class="mut">Answered</span><b>412</b></div></div><div class="ms"><span class="chip chip--green"><svg class="ic "><use href="#i-target"/></svg></span><div><span class="mut">Accuracy</span><b>78%</b></div></div><div class="ms"><span class="chip chip--purple"><svg class="ic "><use href="#i-award"/></svg></span><div><span class="mut">Avg Score</span><b>74%</b></div></div><div class="ms"><span class="chip chip--orange"><svg class="ic "><use href="#i-clock"/></svg></span><div><span class="mut">Sessions</span><b>24</b></div></div></div><div class="seg"><b>Performance</b><span>Categories</span><span>Trends</span></div><div class="box"><div class="sub sub--in">Category Performance</div><div class="chart"><div class="col"><em>84</em><i style="height:8.4em"></i><span>GCP</span></div><div class="col"><em>76</em><i style="height:7.6em"></i><span>FDA</span></div><div class="col"><em>71</em><i style="height:7.1em"></i><span>ICH</span></div><div class="col"><em>79</em><i style="height:7.9em"></i><span>Protocol</span></div><div class="col"><em>88</em><i style="height:8.8em"></i><span>Consent</span></div><div class="col"><em>62</em><i style="height:6.2em" class=weak></i><span>AEs</span></div></div></div><div class="box"><div class="sub sub--in">Focus next</div><div class="row sm"><span>Adverse Events</span><b class="bad">62%</b></div><div class="track"><i style="width:62%;background:#f59e0b"></i></div><div class="row sm"><span>ICH Guidelines</span><b>71%</b></div><div class="track"><i style="width:71%"></i></div></div></div></div>
+        </div></div></div>
     </div>
   </div>
 </section>
@@ -406,21 +508,29 @@
 <section class="section section--lg bg-promo">
   <div class="container tc">
     <h2 class="reveal">What's Inside?</h2>
-    <div class="inside-img reveal" style="transition-delay:.15s">
-      <img src="img-studymode.png" alt="Study Mode options">
-    </div>
-    <div class="feature-row">
-      <div class="feature-card reveal" style="transition-delay:.1s">
-        <div class="num">01</div><h3>800+ Practice Questions</h3>
-        <p>Covering all exam domains tested in ACRP and SOCRA certifications.</p>
+    <p class="reveal" style="transition-delay:.1s;margin-top:8px">Try a real question right here. Tap an answer on the phone.</p>
+    <div class="explore">
+      <div class="feature-row">
+        <div class="feature-card on">
+          <div class="num" aria-hidden="true">01</div><h3><button type="button" data-pane="q" aria-pressed="true">800+ Practice Questions</button></h3>
+          <p>Covering all exam domains tested in ACRP and SOCRA certifications.</p>
+        </div>
+        <div class="feature-card">
+          <div class="num" aria-hidden="true">02</div><h3><button type="button" data-pane="e" aria-pressed="false">Detailed Explanations</button></h3>
+          <p>Every answer includes the reasoning to deepen your understanding.</p>
+        </div>
+        <div class="feature-card">
+          <div class="num" aria-hidden="true">03</div><h3><button type="button" data-pane="t" aria-pressed="false">Simulated Exam Mode</button></h3>
+          <p>Practice under real test conditions with timed pressure.</p>
+        </div>
       </div>
-      <div class="feature-card reveal" style="transition-delay:.2s">
-        <div class="num">02</div><h3>Detailed Explanations</h3>
-        <p>Every answer includes the reasoning to deepen your understanding.</p>
-      </div>
-      <div class="feature-card reveal" style="transition-delay:.3s">
-        <div class="num">03</div><h3>Simulated Exam Mode</h3>
-        <p>Practice under real test conditions with timed pressure.</p>
+      <div class="reveal" style="transition-delay:.15s">
+        <div class="phone" id="livePhone">
+          <div class="phone__screen"><div aria-hidden="true"><div class="st"><span>9:41</span><span class="st__r"><i class="sig"></i><i class="bat"></i></span></div><div class="ab"><span class="ab__logo"><svg class="ic "><use href="#i-check"/></svg><b>CR Qbank</b></span><svg class="ic "><use href="#i-menu"/></svg></div></div>
+            <div class="pane" id="paneQ"><div class="pad"><div class="row sm"><span>Question 5 of 10</span><span>50% Complete</span></div><div class="track"><i style="width:50%"></i></div><div class="tags"><span class="tag tag--intermediate">intermediate</span><span class="tag">FDA Regulations</span></div><div class="q" id="liveQ">When should conflicts of interest be disclosed to the study sponsor?</div><div role="group" aria-labelledby="liveQ"><button type="button" class="opt" data-i="0"><i>A</i><span>Only prior to the start of the study</span></button><button type="button" class="opt" data-i="1"><i>B</i><span>Never &mdash; COI is only reported to the IRB</span></button><button type="button" class="opt" data-i="2"><i>C</i><span>Both prior to the start and as soon as they arise during the trial</span></button><button type="button" class="opt" data-i="3"><i>D</i><span>Only at study completion</span></button></div><div class="hint" id="liveHint">Tap an answer to try it</div><div id="liveExp" aria-live="polite"></div></div></div>
+            <div class="pane" id="paneT" role="img" aria-label="Timed exam mode with countdown and question navigator" hidden><div class="pad"><div class="row sm"><span>Question 9 of 10</span><span><svg class="ic "><use href="#i-clock"/></svg> 11:42 left</span></div><div class="track"><i style="width:90%"></i></div><div class="tags"><span class="tag tag--basic">basic</span><span class="tag">Adverse Events</span></div><div class="q">A subject&rsquo;s rash disappeared when the IP was interrupted. The IP was restarted, and one day later the rash reappeared. The causality can be determined as probably related to the IP based on</div><div class="opt "><i>A</i><span>the placebo effect.</span></div><div class="opt opt--sel"><i>B</i><span>a positive rechallenge.</span></div><div class="opt "><i>C</i><span>insufficient information.</span></div><div class="opt "><i>D</i><span>the history of dermatitis.</span></div><div class="box nav10"><div class="sub sub--in">Question Navigator</div><div class="ng"><i class="done">1</i><i class="done">2</i><i class="done">3</i><i class="done">4</i><i class="done">5</i><i class="done">6</i><i class="done">7</i><i class="done">8</i><i class="cur">9</i><i class="">10</i></div></div><div class="cta cta--purple">Next question</div></div></div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -647,6 +757,31 @@
     document.querySelectorAll('.faq-q').forEach(function(b){b.classList.remove('active');b.nextElementSibling.style.maxHeight=null});
     if(!open){btn.classList.add('active');a.style.maxHeight=a.scrollHeight+'px'}})
   });
+
+  // Interactive phone: tap an answer, or switch screens with the feature cards
+  (function(){
+    var phone=document.getElementById('livePhone');if(!phone)return;
+    var RIGHT=2,picked=null;
+    var paneQ=document.getElementById('paneQ'),paneT=document.getElementById('paneT');
+    var hint=document.getElementById('liveHint'),exp=document.getElementById('liveExp');
+    var opts=[].slice.call(phone.querySelectorAll('button.opt'));
+    var tabs=[].slice.call(document.querySelectorAll('[data-pane]'));
+    function mark(k){tabs.forEach(function(t){var on=t.getAttribute('data-pane')===k;t.setAttribute('aria-pressed',on);t.closest('.feature-card').classList.toggle('on',on)})}
+    function answer(i,shown){picked=i;
+      opts.forEach(function(o,n){o.disabled=true;o.classList.toggle('opt--ok',n===RIGHT);o.classList.toggle('opt--no',n===i&&i!==RIGHT)});
+      hint.hidden=true;
+      exp.innerHTML='<div class="exp"><b><svg class="ic"><use href="#i-bulb"/></svg>'+(shown?'Explanation':i===RIGHT?'Correct!':'Not quite. The answer is C.')+'</b><span>Conflicts of interest should be disclosed to the sponsor before the study starts and whenever they arise during the trial, because financial relationships can change.</span><span><b>Reference:</b> 21 CFR Part 54</span></div><button type="button" class="retry">Try again</button>';
+      exp.querySelector('.retry').addEventListener('click',function(){reset();mark('q');opts[0].focus({preventScroll:true})});
+    }
+    function reset(){picked=null;opts.forEach(function(o){o.disabled=false;o.classList.remove('opt--ok','opt--no')});hint.hidden=false;exp.innerHTML=''}
+    opts.forEach(function(o,i){o.addEventListener('click',function(){answer(i);mark('e')})});
+    tabs.forEach(function(t){t.addEventListener('click',function(){var k=t.getAttribute('data-pane');mark(k);
+      paneT.hidden=k!=='t';paneQ.hidden=k==='t';
+      if(k==='q')reset();
+      if(k==='e'&&picked===null)answer(RIGHT,true);
+      if(window.innerWidth<=860)phone.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});
+    })});
+  })();
 
   var stb=document.getElementById('scrollTopBtn');
   window.addEventListener('scroll',function(){stb.classList.toggle('visible',window.scrollY>500)},{passive:true});
