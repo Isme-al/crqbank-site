@@ -380,6 +380,8 @@
       .mobile-drawer{padding-top:76px}.mobile-drawer a{padding:9px 16px}
     }
     @media(min-width:1600px){.container{max-width:1280px}}
+    @media(max-width:1023px){.reveal-left:not(.visible),.reveal-right:not(.visible){transform:translateY(32px)}}
+    .section{overflow-x:clip}
     @media(hover:none){.solution-card:hover,.feature-card:hover,.test-card:hover{transform:none}}
   </style>
 </head>
@@ -610,7 +612,7 @@
         <div style="margin-top:28px"><button class="btn btn--primary open-ml-modal">Start 50 Free Questions &rarr;</button></div>
       </div>
       <div class="split__image split__image--circle reveal-right">
-        <img src="img-headshot.png" alt="Ish - Creator of CR Qbank" style="max-width:380px;margin:0 auto">
+        <img src="ish-headshot.jpg" alt="Ish, creator of CR Qbank" width="624" height="624" loading="lazy" style="max-width:min(380px,78vw);margin:0 auto">
       </div>
     </div>
   </div>
